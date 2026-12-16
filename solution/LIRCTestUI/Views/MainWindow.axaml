@@ -125,7 +125,14 @@
                 AutoScrollToSelectedItem="True"
                 ItemsSource="{CompiledBinding RemoteList}"
                 SelectedItem="{CompiledBinding SelectedRemote}">
-                <TabControl.DataTemplates>
+
+                <TabControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{CompiledBinding Name}"/>
+                    </DataTemplate>
+                </TabControl.ItemTemplate>
+
+                <TabControl.ContentTemplate>
                     <DataTemplate DataType="vm:IRRemote">
 
                         <ScrollViewer
@@ -200,13 +207,7 @@
 
                         </ScrollViewer>
                     </DataTemplate>
-                </TabControl.DataTemplates>
-
-                <TabControl.ItemTemplate>
-                    <DataTemplate>
-                        <TabItem Header="{CompiledBinding Name}" />
-                    </DataTemplate>
-                </TabControl.ItemTemplate>
+                </TabControl.ContentTemplate>
             </TabControl>
         </Border>
     </DockPanel>
